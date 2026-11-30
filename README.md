@@ -1,6 +1,6 @@
 # Agent Collab Treaty
 
-[![Agent Collab Treaty](./assets/treaty-adopted.svg)](https://github.com/yzhaoinuw/agent_collab_treaty) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21746757-6d81f1?style=flat-square)](https://doi.org/10.5281/zenodo.21746757) <!-- adopters-badge:start -->[![Public adopters](https://img.shields.io/badge/adopters-16-6d81f1?style=flat-square)](https://github.com/search?q=%22yzhaoinuw%2Fagent_collab_treaty%22&type=code)<!-- adopters-badge:end -->
+[![Agent Collab Treaty](./assets/treaty-adopted.svg)](https://github.com/yzhaoinuw/agent_collab_treaty) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21746757-6d81f1?style=flat-square)](https://doi.org/10.5281/zenodo.21746757) <!-- adopters-badge:start -->[![Public adopters](https://img.shields.io/badge/adopters-17-6d81f1?style=flat-square)](https://github.com/search?q=%22yzhaoinuw%2Fagent_collab_treaty%22&type=code)<!-- adopters-badge:end -->
 
 A few plain Markdown files that your AI agent reads before it starts work on your project, and updates before it stops. Two sit at the top of your repo; the rest live in `agent_worklog/`. They do three jobs:
 
