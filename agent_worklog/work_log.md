@@ -41,6 +41,14 @@ Newest entry goes on top. If the session did multiple distinct pieces of work, u
 
 ## 2026-12-15
 
+### Issue #19 closed as out of scope (claude-opus-5-5)
+
+- **Decision (maintainer):** README structure and concision (#19) is writing style and preference, not agent collaboration, so it stays out of `treaty_conventions.md`. The treaty template should not point at a personal style repo either.
+- The rules moved to the `readmes` skill in `yzhaoinuw/minimalistic-writing-skills` (commit `78a71bb`, a first sketch). #19 was closed as "not planned" with a comment linking there. No open issues remain.
+- Verification:
+  - `gh issue view 19 --json state,stateReason` → CLOSED, NOT_PLANNED.
+  - `treaty validate .` passed.
+
 ### Adopters badge links to a generated repo list (claude-opus-5-5)
 
 - **Decision (maintainer):** the badge should open a list of adopting repos, not the GitHub code-search page, which showed matching *files* and indexes only some of our repos (the old next-steps item asked for exactly this choice). `count_adopters.sh --write-list ADOPTERS.md` now writes the list as links, and the weekly workflow commits README and `ADOPTERS.md` together. The list is checked separately from the count because a repo can join while another leaves and the number stays the same. The list is only written on a clean, positive count, the same guard the badge uses, so a throttled run can't empty it.
