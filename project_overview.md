@@ -98,7 +98,8 @@ The product is not an agent runtime. It is the coordination layer agents read be
 project_root/
 |- .github/workflows/
 |  |- release.yml
-|  `- test-publish.yml
+|  |- test-publish.yml
+|  `- update-adopters-badge.yml
 |- src/agent_collab_treaty/
 |  |- __init__.py
 |  |- adoption.py
@@ -123,6 +124,7 @@ project_root/
 |  |- next_steps.md
 |  |- work_log.md
 |  `- work_log_archive/
+|- ADOPTERS.md             <- generated weekly; the adopters badge links here
 |- AGENTS.md
 |- CITATION.cff
 |- CONTRIBUTING.md
@@ -165,7 +167,7 @@ Which files are written by hand here, and which are produced by something else.
 
 ### Derived — never hand-edit
 
-- The `adopters` count inside the badge SVG. [`scripts/count_adopters.sh`](scripts/count_adopters.sh) computes it and the weekly `update-adopters-badge` workflow rewrites it directly on `main`. Editing it by hand is reverted on the next run — change the script instead.
+- The `adopters` count in the README badge and the repo list in [`ADOPTERS.md`](ADOPTERS.md) that the badge links to. [`scripts/count_adopters.sh`](scripts/count_adopters.sh) computes both (`--write-list ADOPTERS.md`) and the weekly `update-adopters-badge` workflow rewrites them directly on `main`. Editing either by hand is reverted on the next run — change the script instead.
 - A downstream project's `.copier-answers.yml`. Copier owns it; it is regenerated on every `treaty init` / `treaty update`.
 - `__pycache__/` and build output under `dist/`.
 

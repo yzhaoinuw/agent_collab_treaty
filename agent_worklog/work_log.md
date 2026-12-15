@@ -39,6 +39,18 @@ Keep the parenthetical compact. Examples:
 Newest entry goes on top. If the session did multiple distinct pieces of work, use multiple `###` subsections under one `##` date header.
 -->
 
+## 2026-12-15
+
+### Adopters badge links to a generated repo list (claude-opus-5-5)
+
+- **Decision (maintainer):** the badge should open a list of adopting repos, not the GitHub code-search page, which showed matching *files* and indexes only some of our repos (the old next-steps item asked for exactly this choice). `count_adopters.sh --write-list ADOPTERS.md` now writes the list as links, and the weekly workflow commits README and `ADOPTERS.md` together. The list is checked separately from the count because a repo can join while another leaves and the number stays the same. The list is only written on a clean, positive count, the same guard the badge uses, so a throttled run can't empty it.
+- The link is an absolute `github.com/.../blob/main/ADOPTERS.md` URL because the README is also the PyPI long description, where relative links break.
+- Bot commit title is now "Update adopters badge and list"; `release_notes.py` filters bot commits by `[bot]` author, not title, so release notes are unaffected.
+- Branch state: local `dev` was two bot badge commits behind `origin/main` (16 -> 20), with nothing of its own ahead, so it was fast-forwarded to `origin/main` before this change, which touches the same README line.
+- Verification:
+  - `./scripts/count_adopters.sh --write-list ADOPTERS.md` → 20 adopters, file written; an unknown argument exits 2.
+  - `git diff --check`; `python -m unittest discover -s tests -v`; `treaty validate .`
+
 ## 2026-10-30
 
 ### README pitch rewritten for readers who don't ship software (claude-opus-5-5, high)

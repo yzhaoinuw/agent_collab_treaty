@@ -1,7 +1,8 @@
 name: Update adopters badge
 
-# Refreshes the "adopters" badge in README.md from GitHub code search.
-# Runs weekly (and on demand). Reuses scripts/count_adopters.sh as the engine.
+# Refreshes the "adopters" badge in README.md and the repo list it links to,
+# ADOPTERS.md. Runs weekly (and on demand). Reuses scripts/count_adopters.sh
+# as the engine.
 #
 # The script reads our own repos directly (repos API, generous 5000/hr core
 # limit) and uses code search only to discover third-party adopters, because
@@ -13,8 +14,9 @@ name: Update adopters badge
 # repo secret ADOPTERS_TOKEN (a PAT with public_repo scope) to raise the limit;
 # the job prefers it when present. Safety net: count_adopters.sh exits non-zero
 # on any lookup failure/rate-limit, and this step only rewrites the badge when
-# the script succeeds AND the count is a positive integer. A throttled run
-# therefore leaves the displayed number unchanged instead of clobbering it.
+# the script succeeds AND the count is a positive integer (the script applies
+# the same rule before writing ADOPTERS.md). A throttled run therefore leaves
+# the displayed number and list unchanged instead of clobbering them.
 
 on:
   schedule:
@@ -31,7 +33,7 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v7
 
-      - name: Count adopters and update badge
+      - name: Count adopters and update badge and list
         env:
           GH_TOKEN: ${{ secrets.ADOPTERS_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
@@ -41,7 +43,7 @@ jobs:
           # search should leave the badge unchanged, not mark the run red.
           set +e
           set -uo pipefail
-          out="$(./scripts/count_adopters.sh)"; rc=$?
+          out="$(./scripts/count_adopters.sh --write-list ADOPTERS.md)"; rc=$?
           echo "$out"
           if [ "$rc" -ne 0 ]; then
             echo "count_adopters.sh failed (rc=$rc); leaving badge unchanged."
@@ -57,12 +59,14 @@ jobs:
       - name: Commit if changed
         run: |
           set -euo pipefail
-          if git diff --quiet -- README.md; then
-            echo "No badge change."
+          # The list can change while the count stays the same (one repo in,
+          # one out), so check both files.
+          if git diff --quiet -- README.md ADOPTERS.md; then
+            echo "No badge or list change."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md
-          git commit -m "Update adopters badge count"
+          git add README.md ADOPTERS.md
+          git commit -m "Update adopters badge and list"
           git push

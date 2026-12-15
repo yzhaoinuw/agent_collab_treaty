@@ -65,7 +65,7 @@ At the end of any substantive session, prepend an `agent_worklog/work_log.md` en
 
 Before switching away from a feature/experimental branch, resolve its work: confirm changes are committed and whether the user wants them merged, pushed, or parked.
 
-The `update-adopters-badge` workflow runs weekly and, when the count changes, pushes a `github-actions[bot]` commit **directly to `main`**, so `main` can move ahead of your local clone and of `dev` on its own. **Always `git fetch`/pull `main` before merging `dev → main`.** If they have already diverged from a bot commit, diagnose (`git status -sb`, `git log --left-right --cherry-pick main...HEAD`) and ask before any rebase/force-push/merge surgery — do not "fix then report."
+The `update-adopters-badge` workflow runs weekly and, when the count or list changes, pushes a `github-actions[bot]` commit **directly to `main`**, so `main` can move ahead of your local clone and of `dev` on its own. **Always `git fetch`/pull `main` before merging `dev → main`.** If they have already diverged from a bot commit, diagnose (`git status -sb`, `git log --left-right --cherry-pick main...HEAD`) and ask before any rebase/force-push/merge surgery — do not "fix then report."
 
 ## Release / Tag Checklist
 
@@ -90,7 +90,7 @@ Read these only as needed:
 - **`project_overview.md`** — codebase structure; "What Looks Active vs. Legacy" and "Authored vs. Derived" are the key maps.
 - **`README.md`** — user-facing setup, install, update, badge. **`CONTRIBUTING.md`** — human-contributor front door; also holds the release/publishing mechanics (workflows, trusted publishing) that used to live in the README's Developer Notes.
 - **`template/`** — what `treaty init` installs (keep it generic). **`copier.yml`** — questions, defaults, post-copy messaging. **`.github/workflows/`** — release and adopters-badge automation.
-- **Treaty & adopters badges (README):** `treaty init` offers an opt-in "adopted" badge (tri-color SVG primary; shields.io fallback for non-GitHub renders). `scripts/count_adopters.sh` counts public adopters from two sources: `yzhaoinuw/*` repos are listed and read **directly** via the repos API, and code search covers third parties. Do not go back to code-search-only — it does not index most of our newer repos and undercounted 13 adopters as 6 (see `agent_worklog/work_log.md`, 2026-07-26); the third-party half remains a floor for the same reason. The `adopters` badge is refreshed weekly and only rewritten on a clean positive count. An `ADOPTERS_TOKEN` PAT reduces throttling.
+- **Treaty & adopters badges (README):** `treaty init` offers an opt-in "adopted" badge (tri-color SVG primary; shields.io fallback for non-GitHub renders). `scripts/count_adopters.sh` counts public adopters from two sources: `yzhaoinuw/*` repos are listed and read **directly** via the repos API, and code search covers third parties. Do not go back to code-search-only — it does not index most of our newer repos and undercounted 13 adopters as 6 (see `agent_worklog/work_log.md`, 2026-07-26); the third-party half remains a floor for the same reason. The `adopters` badge links to `ADOPTERS.md`, the repo list the same script writes; both are refreshed weekly and only rewritten on a clean positive count. An `ADOPTERS_TOKEN` PAT reduces throttling.
 
 ## Project-Specific Reminders
 

@@ -22,8 +22,21 @@
 # Runs on demand on your machine using your existing `gh` auth. No servers,
 # no hosting, no cost. The same script is reused by the weekly GitHub Action
 # that refreshes the adopters badge in README.md.
+#
+# Usage: count_adopters.sh [--write-list FILE]
+#   --write-list FILE  also write the adopter list as markdown links to FILE
+#                      (the README badge links to ADOPTERS.md). Written only on
+#                      a clean, positive count, the same rule the badge follows.
 
 set -euo pipefail
+
+list_file=''
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --write-list) list_file="${2:?--write-list needs a file path}"; shift 2 ;;
+    *) echo "error: unknown argument: $1" >&2; exit 2 ;;
+  esac
+done
 
 OWNER='yzhaoinuw'
 TREATY_REPO="$OWNER/agent_collab_treaty"
@@ -166,6 +179,30 @@ echo
 echo "Total adopters: $count"
 echo "(excludes the treaty repo itself and the pydigger crawler; $OWNER/* read directly,"
 echo " third-party adopters via the GitHub code-search index, so that part is a floor)"
+
+if [ -n "$list_file" ] && [ "$count" -gt 0 ]; then
+  {
+    echo '# Agent Collab Treaty adopters'
+    echo
+    echo 'Public GitHub repositories that have adopted the [Agent Collab Treaty](README.md).'
+    echo
+    echo '<!-- Generated weekly by scripts/count_adopters.sh; manual edits are overwritten. -->'
+    echo
+    printf '%s\n' "$adopters" | while read -r repo; do
+      [ -n "$repo" ] || continue
+      case "$repo" in
+        "$OWNER"/*) printf -- '- [%s](https://github.com/%s)\n' "$repo" "$repo" ;;
+        *)          printf -- '- [%s](https://github.com/%s) (third party)\n' "$repo" "$repo" ;;
+      esac
+    done
+    echo
+    echo "Total: $count."
+    echo
+    echo "Third-party repositories are found through GitHub code search, which does not"
+    echo "index every repository, so the list may miss some. Using the treaty publicly"
+    echo "and not listed? Open an issue."
+  } >"$list_file"
+fi
 
 # Machine-readable line consumed by the weekly badge-updater Action.
 echo "ADOPTER_COUNT=$count"
